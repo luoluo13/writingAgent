@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小说阅读器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="reader-layout">
+        <div class="novel-sidebar">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding-right: 10px;">
+                <h3>小说库</h3>
+                <button id="btn-rename-novel" class="icon-btn" title="重命名选中小说" style="padding: 4px;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                </button>
+            </div>
+            <div id="novel-list">
+                <!-- <div class="list-item">小说名称</div> -->
+            </div>
+        </div>
+        
+        <div class="chapter-sidebar">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding-right: 10px;">
+                <h3>章节目录</h3>
+                <button id="btn-reorder-chapters" class="icon-btn" title="手动调整顺序" style="padding: 4px;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" y1="10" x2="3" y2="10"></line><line x1="21" y1="6" x2="3" y2="6"></line><line x1="21" y1="14" x2="3" y2="14"></line><line x1="21" y1="18" x2="3" y2="18"></line></svg>
+                </button>
+            </div>
+            <div id="chapter-list">
+                <!-- <div class="list-item">章节标题</div> -->
+            </div>
+            <div id="reorder-actions" style="display:none; padding: 10px; border-top: 1px solid var(--border);">
+                <button id="btn-save-reorder" style="width: 100%; font-size: 0.8rem; margin-bottom: 5px;">保存排序</button>
+                <button id="btn-cancel-reorder" class="secondary" style="width: 100%; font-size: 0.8rem;">取消</button>
+                <p style="font-size: 0.7rem; color: var(--text-light); margin-top: 5px;">提示：点击章节名上下移动</p>
+            </div>
+        </div>
+        
+        <div class="reader-main">
+            <header style="background: transparent; border: none; padding: 0; margin-bottom: 40px; box-shadow: none; backdrop-filter: none;">
+                <div class="header-left">
+                    <a href="/" class="btn-link" style="display: flex; align-items: center; gap: 8px;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                        返回编辑器
+                    </a>
+                </div>
+            </header>
+            
+            <div id="reader-container">
+                <h2 id="reader-title" contenteditable="true" title="点击编辑标题">选择一部小说开始阅读</h2>
+                <div id="reader-body" contenteditable="true" title="点击直接编辑正文" style="min-height: 200px; outline: none;">
+                    请从左侧选择小说和章节。
+                </div>
+
+                <div id="edit-controls" style="display:none; margin-top: 20px; border-top: 1px solid var(--border); padding-top: 20px;">
+            <button id="btn-save-edit" style="background-color: #28a745;">保存修改</button>
+            <button id="btn-resummarize" class="secondary" style="margin-left: 10px;">重新生成摘要</button>
+            <button id="btn-delete-chapter" class="secondary" style="margin-left: 10px;">删除当前章节</button>
+            <button id="btn-delete-novel" class="secondary" style="margin-left: 10px;">删除整部小说</button>
+        </div>
+                
+                <div id="reader-features">
+                    <!-- 章节特征标签 -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="reader.js"></script>
+</body>
+</html>

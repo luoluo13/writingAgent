@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 写作强化框架</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 侧边栏 -->
+        <aside id="sidebar" class="sidebar collapsed">
+            <div class="sidebar-header">
+                <h2>配置与工具</h2>
+                <button id="btn-toggle-sidebar" class="icon-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            
+            <div class="sidebar-content">
+                <div class="sidebar-section">
+                    <h3>全局系统提示词</h3>
+                    <textarea id="system-prompt" placeholder="定义 AI 的基本行为准则..." style="min-height: 120px;"></textarea>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>身份锚定</h3>
+                    <div class="form-group">
+                        <label>角色名:</label>
+                        <input type="text" id="role-name">
+                    </div>
+                    <div class="form-group">
+                        <label>世界观:</label>
+                        <textarea id="world-view" style="min-height: 80px;"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>风格标签:</label>
+                        <input type="text" id="style-keywords" placeholder="古风,悬疑,慢热">
+                    </div>
+                    <button id="btn-save-sidebar-identity" style="width: 100%; margin-top: 12px;">保存配置</button>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>工具</h3>
+                    <a href="/reader.html" class="sidebar-link">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                        小说阅读器
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <div class="main-content-wrapper">
+            <header>
+                <div class="header-left">
+                    <button id="btn-open-sidebar" class="icon-btn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                    </button>
+                    <h1>AI 小说创作</h1>
+                    <button id="btn-clear-chat" class="secondary" title="清空对话记录" style="margin-left: 10px; padding: 4px 8px; font-size: 0.75rem;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 4px;"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                        清空对话
+                    </button>
+                    <div class="mode-switch">
+                        <label>
+                            <input type="radio" name="mode" value="free" checked> 自由模式
+                        </label>
+                        <label>
+                            <input type="radio" name="mode" value="directed"> 定向模式
+                        </label>
+                    </div>
+                </div>
+            </header>
+
+            <main>
+                <div id="chat-container">
+                    <!-- 聊天内容 -->
+                </div>
+                
+                <div id="status-bar">
+                    <div class="status-dot"></div>
+                    状态: <span id="conv-status">探索中</span> | 模式: <span id="mode-display">自由</span>
+                    <button id="btn-reset-conv" class="secondary" style="display:none; padding: 4px 8px; font-size: 0.75rem;">重置收敛</button>
+                </div>
+
+                <div class="input-area">
+                    <textarea id="user-input" placeholder="输入剧情起头或指令..."></textarea>
+                    <div id="directed-instruction" style="display:none">
+                        <input type="text" id="instruction" placeholder="定向指令 (如: 必须出现某角色)">
+                        <label class="react-switch" style="display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 0.875rem; color: var(--secondary);">
+                            <input type="checkbox" id="use-react" style="display: block;"> 启用 ReAct 深度思考
+                        </label>
+                    </div>
+                    <div class="input-footer">
+                        <span style="font-size: 0.75rem; color: var(--text-light);">按发送键开始生成章节内容</span>
+                        <button id="btn-send">
+                            <span>发送生成</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                        </button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- 弹窗: 保存章节 (保留) -->
+    <div id="modal-save" class="modal">
+        <div class="modal-content">
+            <h2>保存为章节</h2>
+            <div class="form-group">
+                <label>选择小说:</label>
+                <select id="novel-select"></select>
+                <input type="text" id="new-novel-title" placeholder="或新建小说标题">
+            </div>
+            <div class="form-group">
+                <label>章节标题:</label>
+                <input type="text" id="chapter-title">
+            </div>
+            <div class="modal-btns" style="display: flex; gap: 12px; margin-top: 10px;">
+                <button id="btn-confirm-save">确认保存</button>
+                <button id="btn-close-save" class="secondary">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
