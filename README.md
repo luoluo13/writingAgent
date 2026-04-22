@@ -19,7 +19,7 @@
    ```
 
 2. **配置 API**:
-   编辑根目录下的 `api.json`，填入你的 DeepSeek API Key。当前已配置为使用最新模型与特定 Base URL (`https://api.deepseek.com/v3.2_speciale_expires_on_20251215`)。
+   编辑根目录下的 `api.json`，填入你的 DeepSeek API Key。。
 
 3. **侧边菜单与系统提示词**:
    点击左上角的菜单按钮可展开侧边栏。你可以在此处配置：
